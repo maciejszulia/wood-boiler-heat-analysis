@@ -1,0 +1,47 @@
+time,sensor,value,unit,certain,photo,note
+2026-12-08 13:29:18,cs08_boiler,49,degC,1,132918-cs08-boiler,
+2026-12-08 13:29:24,cs08_dhw,34,degC,1,132924-cs08-dhw,
+2026-12-08 13:29:28,atmos_boiler,45,degC,0,132928-atmos,
+2026-12-08 13:57:57,cs08_boiler,64,degC,1,135757-cs08-boiler,
+2026-12-08 13:58:13,cs08_dhw,44,degC,1,135813-cs08-dhw,
+2026-12-08 14:36:20,cs08_boiler,68,degC,1,143620-cs08-boiler,
+2026-12-08 14:36:26,cs08_dhw,51,degC,1,143626-cs08-dhw,
+2026-12-08 14:36:29,pipe_supply,37,degC,0,143629-pipe,
+2026-12-08 14:36:34,pipe_supply,39,degC,0,143634-pipe,
+2026-12-08 14:36:42,atmos_boiler,62,degC,0,143642-atmos,
+2026-12-08 14:43:23,cs08_boiler,66,degC,1,144323-cs08-boiler,
+2026-12-08 14:43:27,cs08_dhw,52,degC,1,144327-cs08-dhw,
+2026-12-08 14:43:30,atmos_boiler,60,degC,0,144330-atmos,
+2026-12-08 14:43:34,pipe_supply,37,degC,0,144334-pipe,
+2026-12-08 14:43:38,mixing_valve,4,position,0,144338-mixing-valve,scale 0-10
+2026-12-08 14:44:34,tank_gauge_temp,39,degC,0,144434-dhw-gauge,blurred
+2026-12-08 14:44:34,tank_gauge_pressure,4.0,bar,0,144434-dhw-gauge,end of the 0-4 bar scale
+2026-12-08 16:03:57,cs08_boiler,67,degC,1,160357-cs08-boiler,
+2026-12-08 16:04:04,cs08_dhw,57,degC,1,160404-cs08-dhw,
+2026-12-08 16:04:08,atmos_boiler,60,degC,0,160408-panel,
+2026-12-08 16:04:19,pump_power,13,W,1,160419-pump,IBO Beta 25-40/180 display
+2026-12-08 16:04:24,mixing_valve,4.5,position,0,160424-mixing-valve,scale 0-10
+2026-12-08 16:04:30,pipe_supply,41,degC,0,160430-pipe,
+2026-12-08 16:04:36,tank_gauge_temp,43,degC,0,160436-dhw-gauge,
+2026-12-08 16:04:36,tank_gauge_pressure,4.0,bar,1,160436-dhw-gauge,end of the 0-4 bar scale
+2026-12-08 17:23:28,atmos_boiler,60,degC,0,172328-panel,
+2026-12-08 17:23:35,cs08_boiler,66,degC,1,172335-cs08-boiler,
+2026-12-08 17:23:38,cs08_dhw,57,degC,1,172338-cs08-dhw,
+2026-12-08 17:23:52,pipe_supply,34,degC,0,172352-pipe,
+2026-12-08 17:51:29,atmos_boiler,40,degC,0,175129-atmos,
+2026-12-08 17:51:33,cs08_boiler,45,degC,1,175133-cs08-boiler,
+2026-12-08 17:51:36,cs08_dhw,56,degC,1,175136-cs08-dhw,
+2026-12-08 17:51:39,pipe_supply,38,degC,0,175139-pipe,
+2026-12-08 17:51:48,tank_gauge_temp,41,degC,0,175148-dhw-gauge,
+2026-12-08 17:51:48,tank_gauge_pressure,4.0,bar,0,175148-dhw-gauge,end of the 0-4 bar scale
+2026-12-09 00:23:46,atmos_boiler,60,degC,0,002346-atmos,
+2026-12-09 00:23:50,cs08_boiler,64,degC,1,002350-cs08-boiler,
+2026-12-09 00:23:52,cs08_dhw,56,degC,1,002352-cs08-dhw,
+2026-12-09 00:23:55,pipe_supply,38,degC,0,002355-pipe,
+2026-12-09 00:23:58,mixing_valve,4.5,position,0,002358-mixing-valve,scale 0-10
+2026-12-09 00:25:26,tank_gauge_temp,43,degC,0,002526-dhw-gauge,
+2026-12-09 00:25:26,tank_gauge_pressure,4.0,bar,0,002526-dhw-gauge,end of the 0-4 bar scale
+2026-12-09 02:16:00,room,18,degC,1,,owner's room; the owner reports it loses heat faster than the rest of the house
+2026-12-09 02:22:00,cs08_boiler,68,degC,1,,owner read it in the boiler room; time of the owner's message
+2026-12-09 02:22:00,cs08_dhw,57,degC,1,,owner read it in the boiler room; time of the owner's message
+2026-12-09 02:22:00,pipe_supply,39,degC,1,,radiator pipe; owner read it in the boiler room

@@ -1,0 +1,98 @@
+{
+ "boiler_kw": {
+  "value": 20,
+  "unit": "kW"
+ },
+ "chamber_l": {
+  "value": 66,
+  "unit": "dm3"
+ },
+ "full_kg": {
+  "value": 26,
+  "unit": "kg"
+ },
+ "log_kg": {
+  "value": 1.5,
+  "unit": "kg"
+ },
+ "heat_kwh_kg": {
+  "value": 4.0,
+  "unit": "kWh/kg"
+ },
+ "efficiency": {
+  "value": 0.85,
+  "unit": "1"
+ },
+ "kg_per_mp": {
+  "value": 400,
+  "band": [
+   330,
+   480
+  ],
+  "unit": "kg per stacked m3"
+ },
+ "dhw_l": {
+  "value": 295,
+  "unit": "l"
+ },
+ "dhw_set_c": {
+  "value": 50,
+  "unit": "degC"
+ },
+ "cold_c": {
+  "value": 10,
+  "unit": "degC"
+ },
+ "use_c": {
+  "value": 40,
+  "unit": "degC"
+ },
+ "layer_factor": {
+  "value": 0.8,
+  "unit": "1"
+ },
+ "dhw_tau_h": {
+  "value": 135,
+  "unit": "h"
+ },
+ "dhw_room_c": {
+  "value": 15,
+  "unit": "degC"
+ },
+ "dhw_daily_l": {
+  "value": 150,
+  "unit": "l/day at use temperature"
+ },
+ "h_kw_k": {
+  "value": 0.26,
+  "band": [
+   0.14,
+   0.44
+  ],
+  "unit": "kW/K"
+ },
+ "base_c": {
+  "value": 15.5,
+  "unit": "degC"
+ },
+ "pump_w": {
+  "value": 13,
+  "unit": "W"
+ },
+ "fan_w": {
+  "value": 50,
+  "unit": "W"
+ },
+ "controller_w": {
+  "value": 4,
+  "unit": "W"
+ },
+ "el_day_zl_kwh": {
+  "value": 1.2988,
+  "unit": "zl/kWh, G12w day rate, gross"
+ },
+ "el_night_zl_kwh": {
+  "value": 0.649,
+  "unit": "zl/kWh, G12w night and weekend rate, gross"
+ }
+}
