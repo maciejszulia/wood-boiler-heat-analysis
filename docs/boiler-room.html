@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotłownia: schemat i ostatnie odczyty</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #555555;
+    --box: #f3f4f6; --line: #222222; --soft: #8a8a8a;
+    --warn: #a40018; --warn-fill: #ffd54a; --border: #c8c8c8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417; --fg: #e9e9e9; --muted: #b5b5b5;
+      --box: #1f2328; --line: #dcdcdc; --soft: #9a9a9a;
+      --warn: #ff8a80; --warn-fill: #ffd54a; --border: #3a3f45;
+    }
+  }
+  * { font-family: "DejaVu Sans", sans-serif; }
+  body { margin: 0; padding: 16px 24px 40px; background: var(--bg); color: var(--fg); }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+  p { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { fill: var(--fg); font-size: 13px; }
+  svg .b { font-weight: bold; }
+  svg .lbl { font-size: 12px; fill: var(--muted); }
+  svg .node { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+  svg .pipe { stroke: var(--line); stroke-width: 3; fill: none; }
+  svg .pipe.tbc { stroke-dasharray: 9 6; }
+  svg .sig { stroke: var(--line); stroke-width: 1.5; fill: none; stroke-dasharray: 5 5; }
+  svg .near { stroke: var(--soft); stroke-width: 1.5; fill: none; }
+  svg .warn { fill: var(--warn); font-weight: bold; }
+  svg .tri { fill: var(--warn-fill); stroke: #000000; stroke-width: 1; }
+  svg .tri-mark { fill: #000000; font-weight: bold; font-size: 12px; }
+  svg .legend { fill: none; stroke: var(--border); stroke-width: 1; }
+  table { border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1px solid var(--border); padding: 5px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--box); }
+  td.num { text-align: right; }
+  td.time, td.unit { white-space: nowrap; }
+  .warn-txt { color: var(--warn); font-weight: bold; white-space: nowrap; }
+  ul { margin: 4px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<h1>Kotłownia: schemat i ostatnie odczyty</h1>
+<p class="muted">Odczyty z 08.12.2026 i 09.12.2026. Źródła: <code>data/readings.csv</code>, zdjęcia przyrządów, notatka z inwentaryzacji.</p>
+
+<svg viewBox="0 0 1490 860" role="img" aria-labelledby="svg-title svg-desc"
+     aria-label="Schemat kotłowni: kocioł ATMOS DC18S, sterownik CS-08, zawór mieszający, rura do kaloryferów, pompy, zawór ESBE, zasobnik CWU Schüco z termomanometrem Afriso, hydrofor i stos drewna, z ostatnimi odczytami">
+  <title id="svg-title">Schemat kotłowni z ostatnimi odczytami</title>
+  <desc id="svg-desc">Linie ciągłe: połączenia widoczne na zdjęciach albo opisane w notatce notatka z inwentaryzacji. Linie przerywane: połączenia do potwierdzenia. Ten sam zestaw odczytów stoi w tabeli pod schematem.</desc>
+
+  <!-- connections first, nodes drawn on top -->
+  <!-- 1 RB - boiler (notatka z inwentaryzacji) -->
+  <line class="pipe" x1="150" y1="130" x2="150" y2="220"/>
+  <text class="lbl" x="160" y="180">notatka z inwentaryzacji</text>
+  <!-- 2 boiler - mixing valve -->
+  <line class="pipe tbc" x1="270" y1="265" x2="420" y2="265"/>
+  <text class="lbl" x="345" y="257" text-anchor="middle">do potwierdzenia</text>
+  <!-- 3 mixing valve - radiator pipe -->
+  <line class="pipe tbc" x1="660" y1="265" x2="810" y2="265"/>
+  <text class="lbl" x="735" y="257" text-anchor="middle">do potwierdzenia</text>
+  <!-- 4 radiator pipe - red pump (photo 160504) -->
+  <line class="pipe" x1="1050" y1="265" x2="1200" y2="265"/>
+  <text class="lbl" x="1125" y="257" text-anchor="middle">zdjęcie 160504</text>
+  <!-- 5 radiator pipe - radiators -->
+  <line class="pipe tbc" x1="930" y1="220" x2="930" y2="130"/>
+  <text class="lbl" x="940" y="180">do potwierdzenia</text>
+  <!-- 6 boiler - IBO pump -->
+  <line class="pipe tbc" x1="270" y1="445" x2="420" y2="445"/>
+  <text class="lbl" x="345" y="437" text-anchor="middle">do potwierdzenia</text>
+  <!-- 7 IBO pump - ESBE (photo 160419) -->
+  <line class="pipe" x1="660" y1="445" x2="810" y2="445"/>
+  <text class="lbl" x="735" y="437" text-anchor="middle">zdjęcie 160419</text>
+  <!-- 8 ESBE / IBO group - DHW tank (blue insulated hoses) -->
+  <line class="pipe tbc" x1="1050" y1="445" x2="1200" y2="445"/>
+  <text class="lbl" x="1125" y="437" text-anchor="middle">do potwierdzenia</text>
+  <!-- 9 hydrofor - DHW cold inlet -->
+  <line class="pipe tbc" x1="1050" y1="600" x2="1200" y2="600"/>
+  <text class="lbl" x="1125" y="592" text-anchor="middle">do potwierdzenia</text>
+  <!-- 10 CS-08 - boiler sensor -->
+  <line class="sig" x1="150" y1="470" x2="150" y2="560"/>
+  <text class="lbl" x="160" y="520">czujnik kotła, do potwierdzenia</text>
+  <!-- 11 CS-08 - DHW sensor -->
+  <polyline class="sig" points="150,660 150,710 1260,710 1260,640"/>
+  <text class="lbl" x="705" y="702" text-anchor="middle">czujnik CWU, do potwierdzenia</text>
+  <!-- 12 wood stack next to tank (photo 160455) -->
+  <line class="near" x1="1330" y1="640" x2="1330" y2="740"/>
+  <text class="lbl" x="1340" y="695">obok, zdjęcie 160455</text>
+
+  <!-- RB / open system -->
+  <rect class="node" x="30" y="40" width="240" height="90"/>
+  <text x="42" y="64" class="b">Rura bezpieczeństwa RB</text>
+  <text x="42" y="84">układ otwarty (PN-B-02413)</text>
+  <text x="42" y="104">naczynie: niesprawdzone</text>
+
+  <!-- Boiler -->
+  <rect class="node" x="30" y="220" width="240" height="250"/>
+  <text x="42" y="244" class="b">Kocioł ATMOS DC18S</text>
+  <text x="42" y="266">20 kW, zgazowanie drewna</text>
+  <text x="42" y="286">komora 66 dm³</text>
+  <text x="42" y="306">bez bufora</text>
+  <text x="42" y="340">termometr ATMOS (panel):</text>
+  <text x="42" y="360"><tspan data-r="atmos_boiler"></tspan></text>
+
+  <!-- Mixing valve -->
+  <rect class="node" x="420" y="220" width="240" height="90"/>
+  <text x="432" y="244" class="b">Zawór mieszający</text>
+  <text x="432" y="266">skala 0–10, nastawa:</text>
+  <text x="432" y="286"><tspan data-r="mixing_valve"></tspan></text>
+
+  <!-- Radiator pipe -->
+  <rect class="node" x="810" y="220" width="240" height="90"/>
+  <text x="822" y="244" class="b">Rura do kaloryferów</text>
+  <text x="822" y="266">termometr tarczowy:</text>
+  <text x="822" y="286"><tspan data-r="pipe_supply"></tspan></text>
+
+  <!-- Red pump -->
+  <rect class="node" x="1200" y="220" width="260" height="90"/>
+  <text x="1212" y="244" class="b">Pompa czerwona</text>
+  <text x="1212" y="266">model nieodczytany</text>
+  <text x="1212" y="286">na rurze z termometrem</text>
+
+  <!-- Radiators / room -->
+  <rect class="node" x="810" y="40" width="240" height="90"/>
+  <text x="822" y="64" class="b">Kaloryfery w domu</text>
+  <text x="822" y="86">pokój:</text>
+  <text x="822" y="106"><tspan data-r="room"></tspan></text>
+
+  <!-- IBO pump -->
+  <rect class="node" x="420" y="400" width="240" height="90"/>
+  <text x="432" y="424" class="b">Pompa IBO Beta 25-40/180</text>
+  <text x="432" y="446">tryb Auto, moc:</text>
+  <text x="432" y="466"><tspan data-r="pump_power"></tspan></text>
+
+  <!-- ESBE -->
+  <rect class="node" x="810" y="400" width="240" height="90"/>
+  <text x="822" y="424" class="b">Zawór termostatyczny ESBE</text>
+  <text x="822" y="446">nastawa 60 °C</text>
+  <text x="822" y="466">przy pompie IBO</text>
+
+  <!-- DHW tank -->
+  <rect class="node" x="1200" y="380" width="260" height="260"/>
+  <text x="1212" y="404" class="b">Zasobnik CWU</text>
+  <text x="1212" y="426">Schüco 300-2 L2, 295 l</text>
+  <text x="1212" y="446">tabliczka: woda użytkowa</text>
+  <text x="1212" y="466">do 95 °C i 6 bar</text>
+  <text x="1212" y="494">CWU (czujnik CS-08):</text>
+  <text x="1212" y="514"><tspan data-r="cs08_dhw"></tspan></text>
+  <text x="1212" y="542">termomanometr Afriso 0–4 bar</text>
+  <g id="p-warn">
+    <path class="tri" d="M1212 568 L1221 552 L1230 568 Z"/>
+    <text class="tri-mark" x="1221" y="566" text-anchor="middle">!</text>
+  </g>
+  <text x="1236" y="566"><tspan data-r="tank_gauge_pressure"></tspan></text>
+  <text x="1212" y="588" class="warn" id="p-warn-txt">koniec skali manometru 0–4 bar</text>
+  <text x="1212" y="614"><tspan data-r="tank_gauge_temp"></tspan></text>
+
+  <!-- Hydrofor -->
+  <rect class="node" x="810" y="560" width="240" height="80"/>
+  <text x="822" y="584" class="b">Hydrofor 3 bar</text>
+  <text x="822" y="606">zimna woda (wg notatki)</text>
+  <text x="822" y="626">notatka z inwentaryzacji</text>
+
+  <!-- CS-08 -->
+  <rect class="node" x="30" y="560" width="240" height="100"/>
+  <text x="42" y="584" class="b">Sterownik pomp CS-08</text>
+  <text x="42" y="604">KG Elektronik</text>
+  <text x="42" y="626">kocioł: <tspan data-r="cs08_boiler"></tspan></text>
+  <text x="42" y="646">CWU („u”): <tspan data-r="cs08_dhw"></tspan></text>
+
+  <!-- Wood stack -->
+  <rect class="node" x="1200" y="740" width="260" height="60"/>
+  <text x="1212" y="764" class="b">Stos drewna</text>
+  <text x="1212" y="786">przy zasobniku CWU</text>
+
+  <!-- Legend -->
+  <rect class="legend" x="30" y="740" width="1120" height="100"/>
+  <text x="44" y="762" class="b">Legenda</text>
+  <line class="pipe" x1="44" y1="786" x2="104" y2="786"/>
+  <text x="114" y="790">rura widoczna na zdjęciu albo opisana w notatce</text>
+  <line class="pipe tbc" x1="44" y1="816" x2="104" y2="816"/>
+  <text x="114" y="820">rura do potwierdzenia</text>
+  <line class="sig" x1="560" y1="786" x2="620" y2="786"/>
+  <text x="630" y="790">przewód czujnika do potwierdzenia</text>
+  <line class="near" x1="560" y1="816" x2="620" y2="816"/>
+  <text x="630" y="820">położenie obok (nie rura)</text>
+  <text x="900" y="790">≈ wskazówka na zdjęciu</text>
+  <path class="tri" d="M900 822 L909 806 L918 822 Z"/>
+  <text class="tri-mark" x="909" y="820" text-anchor="middle">!</text>
+  <text x="926" y="820">ostrzeżenie</text>
+</svg>
+
+<h2>Odczyty (tekstowy odpowiednik schematu)</h2>
+<table>
+  <thead><tr><th scope="col">Przyrząd</th><th scope="col">Wartość</th><th scope="col">Jednostka</th><th scope="col">Godzina</th><th scope="col">Pewność odczytu</th></tr></thead>
+  <tbody id="readings-body"></tbody>
+</table>
+
+<h2>Niesprawdzone</h2>
+<ul>
+  <li>Każde połączenie oznaczone „do potwierdzenia”: kocioł z zaworem mieszającym, zawór mieszający z rurą do kaloryferów, rura do kaloryferów z kaloryferami, kocioł z pompą IBO, grupa IBO i ESBE z zasobnikiem CWU (niebieskie węże w izolacji widać przy pompie i przy zasobniku, ale nie widać, że to te same węże), hydrofor z zimnym wlotem zasobnika.</li>
+  <li>Miejsce czujników sterownika CS-08 (czujnik kotła, czujnik CWU) i to, które 2 pompy steruje CS-08.</li>
+  <li>Kierunek przepływu w każdej rurze; schemat nie pokazuje zasilania ani powrotu.</li>
+  <li>Pompa czerwona przy termometrze rury i druga pompa czerwona dalej w prawo (zdjęcie 160504): modele i rola nieodczytane. Druga pompa nie stoi na schemacie.</li>
+  <li>Rola zaworu ESBE 60 °C (np. ochrona powrotu kotła) i miejsce, w którym go włączono w obieg.</li>
+  <li>Naczynie wzbiorcze układu otwartego: miejsce i stan; rura RB stoi na schemacie tylko według notatki.</li>
+  <li>Zawór bezpieczeństwa 0,6 MPa na zimnym wlocie zasobnika: notatka podaje go jako brak do sprawdzenia.</li>
+  <li>Tabliczka zasobnika ma przesunięte kolumny; przypisanie 95 °C i 6 bar do wody użytkowej wynika z kolejności wierszy.</li>
+  <li>Termomanometr Afriso: wskazówka stoi na końcu skali 0–4 bar, więc rzeczywiste ciśnienie może być wyższe niż 4,0 bar.</li>
+  <li>Termometr ATMOS na panelu pokazuje o 4–7 K mniej niż CS-08 w tych samych chwilach (08.12 16:04, 17:23, 17:51 i 09.12 00:23). Nie wiadomo, który przyrząd jest dokładniejszy.</li>
+  <li>Moc pompy 13 W pochodzi z 08.12 16:04; nowszego odczytu nie ma.</li>
+</ul>
+
+<script>
+// ponytail: readings are inlined; load them from "stove json" when the panel serves this page
+const READINGS = {
+  cs08_boiler:         { label: "CS-08, temperatura kotła",          value: 68,  unit: "°C",  time: "2026-12-09 02:22", certain: true,  how: "pewny: wyświetlacz cyfrowy, odczyt na miejscu" },
+  cs08_dhw:            { label: "CS-08, temperatura CWU („u”)",       value: 57,  unit: "°C",  time: "2026-12-09 02:22", certain: true,  how: "pewny: wyświetlacz cyfrowy, odczyt na miejscu" },
+  pipe_supply:         { label: "Termometr tarczowy, rura do kaloryferów", value: 39, unit: "°C", time: "2026-12-09 02:22", certain: true, how: "pewny: odczyt na miejscu" },
+  atmos_boiler:        { label: "Termometr ATMOS na panelu kotła",    value: 60,  unit: "°C",  time: "2026-12-09 00:23", certain: false, how: "niepewny: wskazówka na zdjęciu" },
+  tank_gauge_pressure: { label: "Afriso, ciśnienie w zasobniku CWU",  value: 4.0, unit: "bar", time: "2026-12-09 00:25", certain: false, how: "niepewny: wskazówka na zdjęciu", digits: 1, scale_max: 4 },
+  tank_gauge_temp:     { label: "Afriso, temperatura w zasobniku CWU", value: 43, unit: "°C",  time: "2026-12-09 00:25", certain: false, how: "niepewny: wskazówka na zdjęciu" },
+  mixing_valve:        { label: "Zawór mieszający, nastawa",          value: 4.5, unit: "działka skali 0–10", time: "2026-12-09 00:23", certain: false, how: "niepewny: skala na zdjęciu", digits: 1, short_unit: "" },
+  pump_power:          { label: "Pompa IBO Beta 25-40/180, moc",      value: 13,  unit: "W",   time: "2026-12-08 16:04", certain: true,  how: "pewny: wyświetlacz pompy na zdjęciu" },
+  room:                { label: "Pokój",                       value: 18,  unit: "°C",  time: "2026-12-09 02:16", certain: true,  how: "pewny: odczyt na miejscu" },
+};
+
+const num = r => r.value.toLocaleString("pl-PL", { minimumFractionDigits: r.digits || 0, maximumFractionDigits: r.digits || 0 });
+const shortTime = t => { const [d, hm] = t.split(" "); const [, m, dd] = d.split("-"); return `${dd}.${m} ${hm}`; };
+const atScaleEnd = r => r.scale_max !== undefined && r.value >= r.scale_max;
+
+for (const el of document.querySelectorAll("[data-r]")) {
+  const r = READINGS[el.dataset.r];
+  if (!r) { el.textContent = "brak odczytu"; continue; }
+  const unit = r.short_unit ?? r.unit;
+  el.textContent = `${r.certain ? "" : "≈"}${num(r)}${unit ? " " + unit : ""}, ${shortTime(r.time)}`;
+}
+
+const p = READINGS.tank_gauge_pressure;
+if (!p || !atScaleEnd(p)) {
+  document.getElementById("p-warn").style.display = "none";
+  document.getElementById("p-warn-txt").style.display = "none";
+}
+
+const body = document.getElementById("readings-body");
+for (const r of Object.values(READINGS)) {
+  const tr = document.createElement("tr");
+  const cells = [r.label, num(r), r.unit, r.time, r.how];
+  cells.forEach((c, i) => {
+    const td = document.createElement("td");
+    td.textContent = c;
+    if (i === 1) td.className = "num";
+    if (i === 2) td.className = "unit";
+    if (i === 3) td.className = "time";
+    tr.appendChild(td);
+  });
+  if (atScaleEnd(r)) {
+    const warn = document.createElement("span");
+    warn.className = "warn-txt";
+    warn.textContent = "(!) UWAGA: koniec skali manometru 0–4 bar";
+    tr.children[1].appendChild(document.createElement("br"));
+    tr.children[1].appendChild(warn);
+  }
+  body.appendChild(tr);
+}
+</script>
+</body>
+</html>
